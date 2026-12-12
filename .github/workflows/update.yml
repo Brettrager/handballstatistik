@@ -2,21 +2,47 @@ name: Update & deploy
 
 on:
   schedule:
-    - cron: "0 5 * * 1"   # Mondays 05:00 UTC (06:00 CET / 07:00 CEST)
-  workflow_dispatch:       # "Run workflow" button for manual updates
+    - cron: "0 5 * * 1"        # Mondays 05:00 UTC (06:00 CET / 07:00 CEST)
+    - cron: "*/5 8-23 * * *"   # after HC Winnenden 2 games: report check (gate below)
+  workflow_dispatch:           # "Run workflow" button for manual updates
 
 permissions:
   contents: write          # commit newly parsed reports (data/parsed)
   pages: write
   id-token: write
 
-concurrency:
-  group: update
-  cancel-in-progress: false
-
 jobs:
-  update:
+  # Runs every 5 minutes but only acts from kickoff + 75 min of an HC Winnenden 2 game until its
+  # report is parsed (see due_check.py). No game due -> ~10 s, no request to handball4all.
+  gate:
+    if: github.event_name == 'schedule' && github.event.schedule == '*/5 8-23 * * *'
     runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            due_check.py
+            leagues.json
+            data/schedule.json
+            data/parsed
+      - id: check
+        run: python3 due_check.py --config leagues.json --cache data/parsed
+      - name: Failsafe - no match report 2.5 h after kickoff
+        if: steps.check.outputs.alert == 'true'
+        run: |
+          echo "::error::No HC Winnenden 2 match report 2.5 hours after kickoff. Checking hourly until midnight; Monday run is the fallback."
+          exit 1
+
+  update:
+    needs: gate
+    if: ${{ !cancelled() && (needs.gate.result == 'skipped' || needs.gate.outputs.run == 'true') }}
+    runs-on: ubuntu-latest
+    concurrency:              # only the real update runs are serialized, not the 5-minute checks
+      group: update
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -38,15 +64,20 @@ jobs:
       - name: Build site
         run: python build_site.py _site
 
+      - name: Refresh HC Winnenden 2 schedule (for the report check)
+        continue-on-error: true
+        run: python due_check.py --config leagues.json --cache data/parsed --write-schedule
+
       - name: Save parse cache
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/parsed
+          git add data/parsed data/schedule.json
           if git diff --cached --quiet; then
             echo "No new reports"
           else
-            git commit -m "Add $(git diff --cached --name-only | wc -l) parsed match report(s)"
+            git commit -m "Add $(git diff --cached --name-only -- data/parsed | wc -l) parsed match report(s)"
+            git pull --rebase --autostash
             git push
           fi
 

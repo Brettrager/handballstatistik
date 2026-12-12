@@ -1,0 +1,131 @@
+{
+ "team": "HC Winnenden 2",
+ "games": [
+  {
+   "gid": "9679076",
+   "kickoff": "2026-09-19T18:00:00+02:00",
+   "sgid": "3501351",
+   "home": "HC Winnenden 2",
+   "guest": "HCOB Opp/BK 3"
+  },
+  {
+   "gid": "9679096",
+   "kickoff": "2026-09-26T18:00:00+02:00",
+   "sgid": "3508146",
+   "home": "HSG Barg/Bettr 3",
+   "guest": "HC Winnenden 2"
+  },
+  {
+   "gid": "9679131",
+   "kickoff": "2026-10-04T17:00:00+02:00",
+   "sgid": "3519821",
+   "home": "HC Winnenden 2",
+   "guest": "HSG Sulz-Murr"
+  },
+  {
+   "gid": "9679156",
+   "kickoff": "2026-10-11T19:00:00+02:00",
+   "sgid": "3529216",
+   "home": "TSF Welzheim",
+   "guest": "HC Winnenden 2"
+  },
+  {
+   "gid": "9679181",
+   "kickoff": "2026-10-17T20:00:00+02:00",
+   "sgid": "3533496",
+   "home": "SV Hohen-Neu",
+   "guest": "HC Winnenden 2"
+  },
+  {
+   "gid": "9679191",
+   "kickoff": "2026-11-07T20:00:00+01:00",
+   "sgid": "3547185",
+   "home": "HC Winnenden 2",
+   "guest": "TSV ALLOWA 2"
+  },
+  {
+   "gid": "9679211",
+   "kickoff": "2026-11-15T18:30:00+01:00",
+   "sgid": "3557305",
+   "home": "SC Korb",
+   "guest": "HC Winnenden 2"
+  },
+  {
+   "gid": "9679241",
+   "kickoff": "2026-11-21T20:00:00+01:00",
+   "sgid": "3561149",
+   "home": "HC Winnenden 2",
+   "guest": "SG Weissach"
+  },
+  {
+   "gid": "9679311",
+   "kickoff": "2026-11-28T20:00:00+01:00",
+   "sgid": "3567337",
+   "home": "HC Winnenden 2",
+   "guest": "SC Korb"
+  },
+  {
+   "gid": "9679271",
+   "kickoff": "2026-12-06T19:00:00+01:00",
+   "sgid": "3577237",
+   "home": "HCOB Opp/BK 3",
+   "guest": "HC Winnenden 2"
+  },
+  {
+   "gid": "9679291",
+   "kickoff": "2026-12-13T18:00:00+01:00",
+   "sgid": null,
+   "home": "SG Schorndorf 2",
+   "guest": "HC Winnenden 2"
+  },
+  {
+   "gid": "9679351",
+   "kickoff": "2027-02-21T15:00:00+01:00",
+   "sgid": null,
+   "home": "HC Winnenden 2",
+   "guest": "HSG Barg/Bettr 3"
+  },
+  {
+   "gid": "9679376",
+   "kickoff": "2027-02-27T20:00:00+01:00",
+   "sgid": null,
+   "home": "HSG Sulz-Murr",
+   "guest": "HC Winnenden 2"
+  },
+  {
+   "gid": "9679406",
+   "kickoff": "2027-03-06T20:00:00+01:00",
+   "sgid": null,
+   "home": "HC Winnenden 2",
+   "guest": "TSF Welzheim"
+  },
+  {
+   "gid": "9679416",
+   "kickoff": "2027-03-14T15:00:00+01:00",
+   "sgid": null,
+   "home": "HC Winnenden 2",
+   "guest": "SV Hohen-Neu"
+  },
+  {
+   "gid": "9679446",
+   "kickoff": "2027-03-21T15:00:00+01:00",
+   "sgid": null,
+   "home": "TSV ALLOWA 2",
+   "guest": "HC Winnenden 2"
+  },
+  {
+   "gid": "9679471",
+   "kickoff": "2027-04-17T15:00:00+02:00",
+   "sgid": null,
+   "home": "HC Winnenden 2",
+   "guest": "SG Schorndorf 2"
+  },
+  {
+   "gid": "9679491",
+   "kickoff": "2027-04-24T18:30:00+02:00",
+   "sgid": null,
+   "home": "SG Weissach",
+   "guest": "HC Winnenden 2"
+  }
+ ]
+}

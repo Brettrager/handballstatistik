@@ -35,12 +35,22 @@ One-time setup: public repo (required for free Pages) → upload this folder (wi
 **Settings → Pages → Source: GitHub Actions** → run the workflow once (first run downloads all
 reports, a few minutes).
 
+### Automatic update after HC Winnenden 2 games
+
+A second schedule runs every 5 minutes (08–23 UTC). Its `gate` job (`due_check.py`, standard library
+only) reads the kickoff times from `data/schedule.json` and does nothing unless an HC Winnenden 2
+game started at least 75 minutes ago and its report is not parsed yet. Then it asks handball4all
+every 5 minutes; as soon as the report is there, the normal update runs. If there is still no report
+2.5 hours after kickoff, the run fails (GitHub sends an e-mail) and the check continues hourly until
+midnight; the Monday run stays the fallback. The watched team and league are under `watch` in
+`leagues.json` (new season: update its `lid`). Every update run refreshes `data/schedule.json`.
+
 Notes:
 - GitHub disables scheduled workflows after 60 days without repository activity (summer break).
   Re-enable under **Actions** with one click.
 - If a league fails to update, the other leagues are still published and the run is marked failed
   (GitHub sends an e-mail).
-- New season: update `season` and the `lid` of all individual leagues in `leagues.json`
+- New season: update `season`, the `lid` under `watch` and the `lid` of all individual leagues in `leagues.json`
   (including the four men's/women's Oberliga divisions); district leagues are discovered automatically.
 
 Viewers that don't run JavaScript (e.g. the iOS Mail/Files preview) get a pre-rendered,
