@@ -4,8 +4,10 @@ Rules (times relative to kickoff, Europe/Berlin):
   - before +75 min: nothing to do
   - from +75 min: every run (every 5 min) asks handball4all whether the report is there; if yes -> run=true
   - +150 min (failsafe): still no report -> alert=true (the workflow then fails, GitHub sends an e-mail)
-  - after that: check once an hour (first run of each hour) until midnight
+  - after that: keep checking on every run until the report is processed (at most 3 days after kickoff)
 A game counts as done once its report is in the cache directory.
+GitHub starts scheduled runs far less often than every 5 minutes (sometimes only a few per day),
+so every run that does happen must be able to catch a report that is still missing.
 
 Without a due game no request goes to handball4all: the kickoff times come from data/schedule.json,
 which every update run rewrites.
@@ -93,8 +95,7 @@ def main() -> None:
             continue
         ko = datetime.fromisoformat(g["kickoff"]).astimezone(TZ)
         mins = (now - ko).total_seconds() / 60
-        midnight = (ko + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
-        if mins < poll["first_check_min"] or now >= midnight:
+        if mins < poll["first_check_min"] or mins > poll.get("max_days", 3) * 1440:
             continue
         sg = str(g.get("sgid") or "")
         if sg not in ("", "0", "None") and (args.cache / f"{sg}.json").exists():
@@ -103,12 +104,6 @@ def main() -> None:
 
     if not due:
         print(f"{now:%Y-%m-%d %H:%M} no game due")
-        output(run="false", alert="false")
-        return
-
-    hourly_only = all(m >= poll["alert_min"] + poll["alert_window_min"] for _, _, m in due)
-    if hourly_only and now.minute >= 10:
-        print(f"{now:%H:%M} report overdue, next hourly check at :00")
         output(run="false", alert="false")
         return
 
@@ -124,7 +119,7 @@ def main() -> None:
             print(f"report available: {label}, sGID {sg}, {mins:.0f} min after kickoff")
             run = True
         elif poll["alert_min"] <= mins < poll["alert_min"] + poll["alert_window_min"]:
-            print(f"::error::No match report {mins:.0f} min after kickoff: {label}. Checking hourly until midnight; the Monday run is the fallback.")
+            print(f"::error::No match report {mins:.0f} min after kickoff: {label}. Still checking on every run; 'Bericht jetzt laden' in the app or 'Run workflow' starts it by hand.")
             alert = True
         else:
             print(f"no report yet: {label}, {mins:.0f} min after kickoff")

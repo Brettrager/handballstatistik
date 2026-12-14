@@ -41,8 +41,9 @@ A second schedule runs every 5 minutes (08–23 UTC). Its `gate` job (`due_check
 only) reads the kickoff times from `data/schedule.json` and does nothing unless an HC Winnenden 2
 game started at least 75 minutes ago and its report is not parsed yet. Then it asks handball4all
 every 5 minutes; as soon as the report is there, the normal update runs. If there is still no report
-2.5 hours after kickoff, the run fails (GitHub sends an e-mail) and the check continues hourly until
-midnight; the Monday run stays the fallback. The watched team and league are under `watch` in
+2.5 hours after kickoff, the run fails (GitHub sends an e-mail) and the check continues on every run
+until the report is there (at most 3 days; GitHub starts scheduled runs far less often than every 5
+minutes). The Monday run stays the fallback. The watched team and league are under `watch` in
 `leagues.json` (new season: update its `lid`). Every update run refreshes `data/schedule.json`.
 
 Notes:
